@@ -1,12 +1,11 @@
-# GraphMind Streamlit prototype (planned)
+# GraphMind Streamlit application
 
-The Streamlit application will be inference-only:
-- Accept and validate a SMILES string.
-- Render the molecular structure using RDKit.
-- Convert the molecule into the exact Phase 1 graph representation.
-- Load the trained BBBP and ESOL GCN checkpoints.
-- Display estimated BBB penetration classification probability and ESOL log-solubility estimate.
-- Show atom-level graph context / explanation in a later phase.
-- Clearly communicate that outputs are model estimates, not medical or experimental conclusions.
+The public application is the repository-root `streamlit_app.py`.
 
-Phase 3 will add production-consistent featurization, model loading, a reusable prediction API, and the Streamlit app.
+## Deployment
+1. Add `bbbp_gcn.pt` and `esol_mpnn.pt` from the Phase 9 deployment bundle to `models/`.
+2. Deploy this repository to Streamlit Community Cloud.
+3. Set the app entry point to `streamlit_app.py`.
+4. The app runs inference on CPU and does not train or evaluate models.
+
+The application mirrors the Phase 1 atom and bond featurization and checks the checkpoint dimensions at load time.
