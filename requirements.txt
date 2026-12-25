@@ -1,9 +1,6 @@
-torch
-torch-geometric
-rdkit
-pandas
-numpy
-scikit-learn
-matplotlib
-pyyaml
-streamlit
+streamlit>=1.32,<2
+torch>=2.2
+torch-geometric>=2.5
+rdkit>=2023.9
+numpy>=1.24
+pillow>=10
