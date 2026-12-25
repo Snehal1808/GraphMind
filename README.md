@@ -16,16 +16,13 @@ configs/                 Experiment configurations
 graphmind/models/        Reusable graph neural network models
 graphmind/training/      Training and evaluation utilities
 notebooks/               Google Colab notebooks
-dashboard/               Streamlit prototype and UI
+dashboard/               Streamlit prototype documentation
 outputs/                 Local experiment artifacts (not committed)
 ```
 
-## Quick start
+## Run the notebooks
 
-Run the notebooks in order using Google Colab:
-
-1. `notebooks/GraphMind_Phase1_Molecular_Data_Engineering.ipynb`
-2. `notebooks/GraphMind_Phase2_GCN_Baselines.ipynb`
+Run the Phase 1 notebook already present under `notebooks/` first. Then download and run the **GraphMind Phase 2 GCN Baselines** Colab notebook from the project conversation's provided download link. The Phase 2 notebook can clone this repository to obtain the model and training package.
 
 Phase 2 expects Phase 1 processed graph split files:
 `bbbp_{train,val,test}.pt` and `esol_{train,val,test}.pt`.
