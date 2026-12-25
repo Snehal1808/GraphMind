@@ -65,6 +65,10 @@ Five graph architectures were benchmarked on BBBP and ESOL using the Phase 1 sca
 
 These are single-seed, fixed-split benchmark comparisons. The selected models were GCN for BBBP and edge-aware MPNN for ESOL based on their respective task metrics.
 
+## Model card
+
+See [MODEL_CARD.md](MODEL_CARD.md) for intended use, model selection, benchmark evaluation, explainability scope, limitations, and responsible-use guidance.
+
 ## Methodology
 
 ### Molecular graph representation
