@@ -119,3 +119,18 @@ Open the Phase 8 notebook in Google Colab, upload the Phase 1 processed-data ZIP
 - Configuration: `configs/phase9.json`.
 
 Open the Phase 9 notebook in Google Colab and upload the Phase 2 GCN artifacts ZIP and Phase 6 MPNN artifacts ZIP. Run all cells and download `GraphMind_Phase9_Deployment_Bundle.zip`. Phase 8 evaluates repeated-run stability but does not produce one canonical champion checkpoint; Phase 9 therefore packages the established Phase 2/6 benchmark checkpoints. Before deployment, the inference app must reproduce Phase 1 atom/bond featurization exactly and pass a feature-dimension and prediction smoke test. The app is intended to be inference-only.
+
+### Phase 10 — Streamlit Inference Application
+- Adds a repository-root `streamlit_app.py` inference interface for BBBP classification and ESOL regression.
+- Reproduces the Phase 1 RDKit atom and bond feature schema (128 atom features and 14 bond features) and validates checkpoint metadata before loading.
+- Provides SMILES input, example molecules, 2D structure rendering, BBBP positive-class probability, ESOL log-solubility estimate, and occlusion-based atom/bond sensitivity views.
+- Runs on CPU and performs inference only; it does not train or evaluate models.
+- Streamlit theme: `.streamlit/config.toml`.
+
+#### Deploy on Streamlit Community Cloud
+1. Extract `GraphMind_Phase9_Deployment_Bundle.zip`.
+2. Add `bbbp_gcn.pt` and `esol_mpnn.pt` to the repository's `models/` directory. See `models/README.md`.
+3. Deploy the repository with entry point `streamlit_app.py`.
+4. The app validates checkpoint task/dataset metadata and the Phase 1 feature dimensions at startup.
+
+The two binary checkpoint files are not embedded in this source-code commit. The application will show a clear setup message until both files are added to `models/`. Explainability uses single-atom feature masking and undirected bond removal; importance scores measure model sensitivity and are not causal chemical explanations. Predictions are benchmark estimates, not laboratory or clinical measurements.
