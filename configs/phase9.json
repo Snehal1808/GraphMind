@@ -1,0 +1,31 @@
+{
+  "phase": 9,
+  "name": "Final Model Selection and Deployment Packaging",
+  "selected_checkpoints": {
+    "BBBP": {
+      "phase": 2,
+      "model": "GCN",
+      "task": "binary_classification",
+      "artifact": "best_gcn.pt"
+    },
+    "ESOL": {
+      "phase": 6,
+      "model": "Edge-aware MPNN",
+      "task": "regression",
+      "artifact": "best_mpnn.pt"
+    }
+  },
+  "input_archives": [
+    "GraphMind_Phase2_Artifacts.zip",
+    "GraphMind_Phase6_Artifacts.zip"
+  ],
+  "output": "GraphMind_Phase9_Deployment_Bundle.zip",
+  "contents": [
+    "bbbp_gcn.pt",
+    "esol_mpnn.pt",
+    "deployment_manifest.json",
+    "README.txt"
+  ],
+  "no_training": true,
+  "note": "Phase 8 is a repeated-run robustness analysis and does not select or export a single champion checkpoint. Phase 9 packages the established benchmark checkpoints; the deployment app must validate exact Phase 1 feature compatibility."
+}
