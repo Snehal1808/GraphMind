@@ -22,8 +22,11 @@ def make_model(name,atom_dim,cfg,task):
     elif name.lower()=="gin":
         from graphmind.models.gin import GINGraphPredictor
         cls=GINGraphPredictor
+    elif name.lower()=="mpnn":
+        from graphmind.models.mpnn import MPNNGraphPredictor
+        cls=MPNNGraphPredictor
     else: raise ValueError(f"Unsupported model: {name}")
-    return cls(atom_dim=atom_dim,hidden_dim=cfg["hidden_dim"],num_layers=cfg["num_layers"],dropout=cfg["dropout"],task=task,pooling=cfg["pooling"])
+    kwargs={"atom_dim":atom_dim,"hidden_dim":cfg["hidden_dim"],"num_layers":cfg["num_layers"],"dropout":cfg["dropout"],"task":task,"pooling":cfg["pooling"]}\n    if name.lower()=="mpnn":\n        kwargs["edge_dim"]=int(getattr(cfg,"get")("edge_dim",14))\n    return cls(**kwargs)
 
 @torch.no_grad()
 def evaluate(model,loader,device,task):
