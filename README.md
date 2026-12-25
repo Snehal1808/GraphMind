@@ -74,3 +74,11 @@ Open `notebooks/GraphMind_Phase3_GraphSAGE_Comparison.ipynb` in Google Colab. Up
 - Uses the same scaffold splits and baseline training/evaluation pipeline.
 - Exports GAT checkpoints, metrics, predictions, and a model comparison table.
 - Notebook: `notebooks/GraphMind_Phase4_GAT.ipynb`.
+
+### Phase 5 — Graph Isomorphism Network (GIN)
+- Adds a GIN graph-level predictor using learnable MLP-based neighborhood aggregation.
+- Trains GIN independently on BBBP classification and ESOL regression using the Phase 1 scaffold splits.
+- Exports model checkpoints, validation-selected metrics, test predictions, and a compact results summary.
+- Notebook: `notebooks/GraphMind_Phase5_GIN.ipynb`.
+
+Open the Phase 5 notebook in Google Colab, upload the Phase 1 processed-data ZIP when prompted, run all cells, and download `GraphMind_Phase5_Artifacts.zip`. Phase 5 reports GIN results; combine them with the earlier phase artifacts for a complete architecture comparison. The current GIN implementation uses atom features and graph connectivity; bond-aware message passing is reserved for the later edge-aware MPNN phase.
