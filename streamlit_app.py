@@ -9,7 +9,7 @@ import streamlit as st
 import torch
 from torch_geometric.data import Data, Batch
 from rdkit import Chem
-from rdkit.Chem import Draw
+from rdkit.Chem import Draw, Descriptors, rdMolDescriptors
 from rdkit.Chem.rdchem import HybridizationType, BondType, BondStereo
 
 from graphmind.models.gcn import GCNGraphPredictor
@@ -167,6 +167,17 @@ def occlusion_scores(model, graph, task):
     return base, atom_scores, bond_scores
 
 
+def molecular_descriptors(mol):
+    return {
+        "Formula": rdMolDescriptors.CalcMolFormula(mol),
+        "Molecular weight": float(Descriptors.MolWt(mol)),
+        "cLogP": float(Descriptors.MolLogP(mol)),
+        "TPSA": float(Descriptors.TPSA(mol)),
+        "H-bond donors": int(Descriptors.NumHDonors(mol)),
+        "H-bond acceptors": int(Descriptors.NumHAcceptors(mol)),
+    }
+
+
 def draw_molecule(mol, atom_scores=None, bond_scores=None, size=(680, 420)):
     atom_highlights, bond_highlights = [], []
     atom_radii = {}
@@ -208,6 +219,7 @@ with st.sidebar:
     st.divider()
     st.caption("Models: BBBP GCN · ESOL edge-aware MPNN")
     st.caption("Inference runs on CPU. No retraining occurs in this app.")
+    st.caption("Benchmark datasets: BBBP · ESOL")
 
 try:
     bbbp_model, esol_model = load_models()
@@ -223,6 +235,13 @@ examples = {
     "Ethanol": "CCO",
     "Ibuprofen": "CC(C)Cc1ccc(cc1)[C@@H](C)C(=O)O",
 }
+
+with st.expander("Benchmark performance and validation", expanded=False):
+    st.markdown("**Original scaffold-split benchmark results**")
+    st.markdown("| Task / model | Test metrics |\n|---|---|\n| BBBP · GCN | ROC-AUC 0.8966 · PR-AUC 0.9614 · F1 0.9060 · Accuracy 85.24% |\n| ESOL · Edge-aware MPNN | MAE 0.5262 · RMSE 0.7623 · R² 0.8228 |")
+    st.markdown("**Phase 8 repeated-run robustness (6 runs per task)**")
+    st.markdown("| Task / model | Mean ± standard deviation |\n|---|---|\n| BBBP · GCN | ROC-AUC 0.8782 ± 0.0137 · PR-AUC 0.9465 ± 0.0098 |\n| ESOL · Edge-aware MPNN | MAE 0.7155 ± 0.0915 · RMSE 0.9631 ± 0.1205 · R² 0.7994 ± 0.0511 |")
+    st.caption("The original results use one fixed scaffold split. Phase 8 uses six repeated runs per task with different scaffold partitions and initializations; its mean ± standard deviation are descriptive stability summaries, not confidence intervals. These benchmark results do not establish performance on arbitrary external molecules.")
 chosen = st.selectbox("Try an example molecule", ["Custom SMILES"] + list(examples.keys()))
 default_smiles = examples.get(chosen, "CCO")
 smiles = st.text_input("Molecular SMILES", value=default_smiles, help="Enter a valid SMILES string. Atom and bond features are generated using the Phase 1 feature schema.")
@@ -243,6 +262,7 @@ if run:
 
         st.session_state["analysis"] = {
             "mol": mol, "graph": graph, "canonical": canonical,
+            "descriptors": molecular_descriptors(mol),
             "bbbp_probability": bbbp_probability, "esol_value": esol_value,
             "bbbp_atoms": bbbp_atoms, "bbbp_bonds": bbbp_bonds,
             "esol_atoms": esol_atoms, "esol_bonds": esol_bonds,
@@ -260,10 +280,19 @@ if result:
         st.image(draw_molecule(result["mol"]), use_container_width=True)
         st.caption(f"Canonical SMILES: {result['canonical']}")
         st.caption(f"{result['graph'].num_nodes} atoms · {result['graph'].edge_index.shape[1] // 2} chemical bonds")
+        st.markdown("**Computed molecular descriptors**")
+        d1, d2, d3 = st.columns(3)
+        d1.metric("Formula", result["descriptors"]["Formula"])
+        d2.metric("Molecular weight", f"{result['descriptors']['Molecular weight']:.2f} Da")
+        d3.metric("cLogP", f"{result['descriptors']['cLogP']:.2f}")
+        d4, d5, d6 = st.columns(3)
+        d4.metric("TPSA", f"{result['descriptors']['TPSA']:.1f} Å²")
+        d5.metric("H-bond donors", result["descriptors"]["H-bond donors"])
+        d6.metric("H-bond acceptors", result["descriptors"]["H-bond acceptors"])
     with right:
         st.subheader("Predicted properties")
         st.metric("BBBP positive-class probability", f"{result['bbbp_probability']:.1%}")
-        st.caption("Model probability estimate for the BBBP benchmark label; not a measured permeability value.")
+        st.caption("Model probability estimate for the BBBP benchmark label; not a measured permeability value or necessarily a calibrated probability.")
         st.metric("ESOL predicted log solubility", f"{result['esol_value']:.3f}")
         st.caption("Predicted ESOL target value (log mol/L), not an experimental measurement.")
         st.info("These are benchmark-model estimates and should not be used for clinical, therapeutic, or compound-selection decisions without independent validation.")
@@ -293,6 +322,26 @@ if result:
                     [{"Bond": f"{a}–{b}", "Type": str(result["mol"].GetBondBetweenAtoms(a,b).GetBondType()), "Importance": round(score, 5)} for a, b, score, _ in bond_scores[:10]],
                     hide_index=True, use_container_width=True,
                 )
+
+    import csv
+    from io import StringIO
+    report = StringIO()
+    writer = csv.writer(report)
+    writer.writerow(["GraphMind molecular analysis report"])
+    writer.writerow(["Canonical SMILES", result["canonical"]])
+    writer.writerow(["BBBP positive-class probability", result["bbbp_probability"]])
+    writer.writerow(["ESOL predicted log solubility", result["esol_value"]])
+    for key, value in result["descriptors"].items():
+        writer.writerow([key, value])
+    writer.writerow([])
+    writer.writerow(["BBBP atom index", "Element", "Occlusion importance"])
+    for idx, score, _ in result["bbbp_atoms"]:
+        writer.writerow([idx, result["mol"].GetAtomWithIdx(idx).GetSymbol(), score])
+    writer.writerow([])
+    writer.writerow(["BBBP bond", "Bond type", "Occlusion importance"])
+    for a, b, score, _ in result["bbbp_bonds"]:
+        writer.writerow([f"{a}-{b}", str(result["mol"].GetBondBetweenAtoms(a,b).GetBondType()), score])
+    st.download_button("Download analysis report (CSV)", report.getvalue(), file_name="graphmind_analysis.csv", mime="text/csv")
 
 st.divider()
 st.markdown("**Research disclaimer**  \nGraphMind is an educational and research prototype. Predictions are model outputs on benchmark tasks, not medical advice, laboratory measurements, validated pharmacokinetic properties, or recommendations for drug development.")
