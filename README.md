@@ -58,3 +58,12 @@ The planned Streamlit application will be inference-only: SMILES input, molecula
 
 ## Disclaimer
 BBBP and ESOL predictions are benchmark-model estimates. They are not medical advice, drug-development decisions, or substitutes for laboratory measurements.
+
+
+## Phase 3 — GraphSAGE comparison
+- Adds a GraphSAGE graph-level model.
+- Trains GCN and GraphSAGE on identical BBBP and ESOL scaffold splits.
+- Uses validation-based checkpoint selection and evaluates the held-out test split after selection.
+- Exports checkpoints, prediction arrays, per-run metrics, and a combined comparison CSV.
+
+Open `notebooks/GraphMind_Phase3_GraphSAGE_Comparison.ipynb` in Google Colab. Upload the Phase 1 processed-data ZIP when prompted. The comparison is a single-seed baseline and should not be treated as proof of general superiority.
