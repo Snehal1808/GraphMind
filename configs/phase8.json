@@ -1,0 +1,56 @@
+{
+  "purpose": "Repeated scaffold-split and initialization-seed robustness analysis",
+  "datasets": {
+    "BBBP": {
+      "task": "classification",
+      "selected_model": "GCN",
+      "metrics": [
+        "roc_auc",
+        "pr_auc",
+        "f1",
+        "precision",
+        "recall",
+        "accuracy"
+      ]
+    },
+    "ESOL": {
+      "task": "regression",
+      "selected_model": "MPNN",
+      "metrics": [
+        "mae",
+        "rmse",
+        "r2"
+      ]
+    }
+  },
+  "split_seeds": [
+    101,
+    202,
+    303
+  ],
+  "model_initialization_seeds": [
+    17,
+    42
+  ],
+  "runs_per_dataset": 6,
+  "training": {
+    "epochs": 60,
+    "batch_size": 64,
+    "hidden_dim": 128,
+    "num_layers": 3,
+    "dropout": 0.25,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "pooling": "mean"
+  },
+  "checkpoint_selection": {
+    "BBBP": "validation ROC-AUC",
+    "ESOL": "validation RMSE"
+  },
+  "notes": [
+    "Scaffold groups are kept disjoint within each run.",
+    "BBBP splits are retried deterministically if any partition contains only one class.",
+    "Repeated test partitions can overlap; mean and standard deviation are descriptive stability summaries, not confidence intervals.",
+    "Only the previously selected model per task is repeated; this phase does not re-rank all architectures."
+  ]
+}
