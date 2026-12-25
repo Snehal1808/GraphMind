@@ -99,3 +99,14 @@ Open the Phase 6 notebook in Google Colab, upload the Phase 1 processed-data ZIP
 - Notebook: `notebooks/GraphMind_Phase7_Molecular_Explainability.ipynb`.
 
 Upload the Phase 1 processed-data ZIP, Phase 2 GCN artifacts ZIP, and Phase 6 MPNN artifacts ZIP when prompted. The notebook loads saved checkpoints without retraining and exports ranked atom/bond importance tables in the notebook output. Occlusion scores measure model sensitivity; they are not causal explanations or validated chemical mechanisms. Atom-to-SMILES visualization requires preserving or supplying the exact SMILES-to-graph atom ordering and is not inferred from graph indices alone.
+
+### Phase 8 — Robustness and Generalization Analysis
+- Repeats scaffold-based train/validation/test partitioning to examine sensitivity to molecular scaffold composition.
+- Evaluates the selected BBBP GCN and ESOL edge-aware MPNN across three scaffold split seeds and two model initialization seeds (six runs per task).
+- Keeps scaffold groups disjoint within each run and retries BBBP splits deterministically when a partition contains only one class.
+- Selects checkpoints using validation ROC-AUC for BBBP and validation RMSE for ESOL; each run's test partition is evaluated only after checkpoint selection.
+- Exports run-level metrics, scaffold-split audit information, and mean/standard-deviation stability summaries.
+- Notebook: `notebooks/GraphMind_Phase8_Robustness_Generalization.ipynb`.
+- Configuration: `configs/phase8.json`.
+
+Open the Phase 8 notebook in Google Colab, upload the Phase 1 processed-data ZIP when prompted, and run all cells. It performs 12 training runs in total (six per dataset), so a GPU is recommended. This phase assesses stability of the selected models; it does not re-rank all five architectures. Repeated test partitions may overlap, so mean ± standard deviation are descriptive robustness summaries, not confidence intervals or external validation. Results remain benchmark estimates, not clinical or experimental validation.
