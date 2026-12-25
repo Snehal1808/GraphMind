@@ -91,3 +91,11 @@ Open the Phase 5 notebook in Google Colab, upload the Phase 1 processed-data ZIP
 - Notebook: `notebooks/GraphMind_Phase6_EdgeAware_MPNN.ipynb`.
 
 Open the Phase 6 notebook in Google Colab, upload the Phase 1 processed-data ZIP when prompted, run all cells, and download `GraphMind_Phase6_Artifacts.zip`. The notebook checks that bond edge attributes are present and derives their feature dimension from the processed graphs.
+
+### Phase 7 — Molecular Explainability
+- Adds perturbation-based occlusion explanations for atom and bond importance.
+- Measures the absolute change in the model's raw prediction after masking an atom feature vector or removing both directed entries of a bond.
+- Provides an initial interpretation workflow using the selected BBBP GCN and ESOL edge-aware MPNN checkpoints.
+- Notebook: `notebooks/GraphMind_Phase7_Molecular_Explainability.ipynb`.
+
+Upload the Phase 1 processed-data ZIP, Phase 2 GCN artifacts ZIP, and Phase 6 MPNN artifacts ZIP when prompted. The notebook loads saved checkpoints without retraining and exports ranked atom/bond importance tables in the notebook output. Occlusion scores measure model sensitivity; they are not causal explanations or validated chemical mechanisms. Atom-to-SMILES visualization requires preserving or supplying the exact SMILES-to-graph atom ordering and is not inferred from graph indices alone.
