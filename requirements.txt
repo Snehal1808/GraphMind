@@ -3,5 +3,6 @@ streamlit>=1.38,<2
 torch==2.5.1
 torch-geometric==2.6.1
 rdkit==2024.3.5
-numpy<2
+numpy==1.26.4
+pyarrow==17.0.0
 pillow>=10
