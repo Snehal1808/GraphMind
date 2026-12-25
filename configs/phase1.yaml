@@ -1,0 +1,26 @@
+project: GraphMind
+phase: 1
+seed: 42
+datasets:
+  - BBBP
+  - ESOL
+split:
+  strategy: scaffold
+  train_fraction: 0.70
+  validation_fraction: 0.10
+  test_fraction: 0.20
+features:
+  atom:
+    - atomic_number
+    - degree
+    - formal_charge
+    - hybridization
+    - aromaticity
+    - ring_membership
+    - hydrogen_count
+    - scaled_mass
+  bond:
+    - bond_type
+    - stereo
+    - conjugation
+    - ring_membership
