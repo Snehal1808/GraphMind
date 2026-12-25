@@ -1,0 +1,10 @@
+{
+  "method": "occlusion",
+  "atom_mask_value": 0,
+  "bond_removal": "remove_both_directions",
+  "report": "absolute_raw_output_change",
+  "models": {
+    "BBBP": "GCN",
+    "ESOL": "MPNN"
+  }
+}
