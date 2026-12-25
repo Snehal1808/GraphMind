@@ -110,3 +110,12 @@ Upload the Phase 1 processed-data ZIP, Phase 2 GCN artifacts ZIP, and Phase 6 MP
 - Configuration: `configs/phase8.json`.
 
 Open the Phase 8 notebook in Google Colab, upload the Phase 1 processed-data ZIP when prompted, and run all cells. It performs 12 training runs in total (six per dataset), so a GPU is recommended. This phase assesses stability of the selected models; it does not re-rank all five architectures. Repeated test partitions may overlap, so mean ± standard deviation are descriptive robustness summaries, not confidence intervals or external validation. Results remain benchmark estimates, not clinical or experimental validation.
+
+### Phase 9 — Final Model Selection and Deployment Packaging
+- Consolidates the established BBBP GCN checkpoint from Phase 2 and the edge-aware ESOL MPNN checkpoint from Phase 6.
+- Strictly validates each checkpoint against its model class and saved architecture metadata without retraining.
+- Exports a deployment bundle containing both checkpoints and a machine-readable manifest.
+- Notebook: `notebooks/GraphMind_Phase9_Final_Model_Selection_Deployment.ipynb`.
+- Configuration: `configs/phase9.json`.
+
+Open the Phase 9 notebook in Google Colab and upload the Phase 2 GCN artifacts ZIP and Phase 6 MPNN artifacts ZIP. Run all cells and download `GraphMind_Phase9_Deployment_Bundle.zip`. Phase 8 evaluates repeated-run stability but does not produce one canonical champion checkpoint; Phase 9 therefore packages the established Phase 2/6 benchmark checkpoints. Before deployment, the inference app must reproduce Phase 1 atom/bond featurization exactly and pass a feature-dimension and prediction smoke test. The app is intended to be inference-only.
