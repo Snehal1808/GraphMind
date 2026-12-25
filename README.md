@@ -82,3 +82,12 @@ Open `notebooks/GraphMind_Phase3_GraphSAGE_Comparison.ipynb` in Google Colab. Up
 - Notebook: `notebooks/GraphMind_Phase5_GIN.ipynb`.
 
 Open the Phase 5 notebook in Google Colab, upload the Phase 1 processed-data ZIP when prompted, run all cells, and download `GraphMind_Phase5_Artifacts.zip`. Phase 5 reports GIN results; combine them with the earlier phase artifacts for a complete architecture comparison. The current GIN implementation uses atom features and graph connectivity; bond-aware message passing is reserved for the later edge-aware MPNN phase.
+
+### Phase 6 — Edge-aware Message Passing Neural Network (MPNN)
+- Adds an edge-aware message-passing model that uses both atom features and bond features.
+- Encodes bond features and combines source-node, destination-node, and bond representations to construct messages.
+- Uses recurrent node updates and graph-level pooling for BBBP classification and ESOL regression.
+- Exports checkpoints, metrics, test predictions, and a compact summary CSV.
+- Notebook: `notebooks/GraphMind_Phase6_EdgeAware_MPNN.ipynb`.
+
+Open the Phase 6 notebook in Google Colab, upload the Phase 1 processed-data ZIP when prompted, run all cells, and download `GraphMind_Phase6_Artifacts.zip`. The notebook checks that bond edge attributes are present and derives their feature dimension from the processed graphs.
