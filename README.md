@@ -67,3 +67,10 @@ BBBP and ESOL predictions are benchmark-model estimates. They are not medical ad
 - Exports checkpoints, prediction arrays, per-run metrics, and a combined comparison CSV.
 
 Open `notebooks/GraphMind_Phase3_GraphSAGE_Comparison.ipynb` in Google Colab. Upload the Phase 1 processed-data ZIP when prompted. The comparison is a single-seed baseline and should not be treated as proof of general superiority.
+
+
+### Phase 4 — Graph Attention Networks (GAT)
+- Implements multi-head GAT graph-level prediction for BBBP and ESOL.
+- Uses the same scaffold splits and baseline training/evaluation pipeline.
+- Exports GAT checkpoints, metrics, predictions, and a model comparison table.
+- Notebook: `notebooks/GraphMind_Phase4_GAT.ipynb`.
