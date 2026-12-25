@@ -1,27 +1,46 @@
-# GraphMind — Phase 1: Molecular Data Engineering
+# GraphMind — Graph Neural Networks for Molecular Property Prediction
 
-GraphMind is a research-oriented Graph Neural Network project for molecular property prediction.
+GraphMind explores molecular property prediction by representing molecules as graphs and learning from atom/bond connectivity with graph neural networks.
 
-## Phase 1 scope
-- Download MoleculeNet BBBP (classification) and ESOL (regression).
-- Parse SMILES with RDKit.
-- Convert molecules into PyTorch Geometric graph objects.
-- Encode atom and bond features.
-- Create Bemis–Murcko scaffold-based train/validation/test splits.
-- Save processed graph objects and metadata.
+## Project roadmap
 
-## Run in Google Colab
-1. Upload `notebooks/GraphMind_Phase1_Molecular_Data_Engineering.ipynb` to Colab.
-2. Select a CPU or GPU runtime (Phase 1 does not require a GPU).
-3. Run all cells.
-4. Outputs are saved under `/content/GraphMind/data/processed/` and `/content/GraphMind/outputs/phase1/`.
+- **Phase 1 — Molecular data engineering:** BBBP and ESOL ingestion, RDKit featurization, PyTorch Geometric graph construction, Bemis–Murcko scaffold splits, and data validation.
+- **Phase 2 — GCN baselines:** graph-level GCN models for BBBP classification and ESOL regression, validation-based checkpoint selection, held-out test metrics, and exportable checkpoints.
+- **Phase 3 — Inference and Streamlit prototype:** SMILES input, molecular visualization, model-backed predictions, and clear model limitations.
+- **Future research extensions:** GraphSAGE, GAT, GIN, edge-aware MPNN, multi-seed experiments, atom/substructure attribution, and comparative evaluation.
 
-## Datasets
-- BBBP: MoleculeNet / DeepChem dataset.
-- ESOL: Delaney aqueous solubility dataset.
+## Repository structure
 
-## Validation
-The notebook checks invalid SMILES, target validity, scaffold overlap between splits, graph tensor shapes, and PyG batch collation.
+```
+configs/                 Experiment configurations
+graphmind/models/        Reusable graph neural network models
+graphmind/training/      Training and evaluation utilities
+notebooks/               Google Colab notebooks
+dashboard/               Streamlit prototype and UI
+outputs/                 Local experiment artifacts (not committed)
+```
 
-## Important
-This phase prepares data only. No predictive performance is claimed. Drug-related predictions in later phases will be computational estimates, not experimentally validated conclusions.
+## Quick start
+
+Run the notebooks in order using Google Colab:
+
+1. `notebooks/GraphMind_Phase1_Molecular_Data_Engineering.ipynb`
+2. `notebooks/GraphMind_Phase2_GCN_Baselines.ipynb`
+
+Phase 2 expects Phase 1 processed graph split files:
+`bbbp_{train,val,test}.pt` and `esol_{train,val,test}.pt`.
+
+## Benchmarks
+
+- **BBBP:** binary classification; report ROC-AUC, PR-AUC, F1, precision, recall, and accuracy.
+- **ESOL:** regression; report MAE, RMSE, and R².
+
+Checkpoint selection uses validation data; the held-out test split is evaluated after model selection. Results should always be interpreted alongside scaffold-split limitations and dataset size.
+
+## Streamlit prototype
+
+A separate inference-only Streamlit application is planned. It will accept SMILES strings, visualize molecules, load trained checkpoints, and present BBBP/ESOL estimates. Training and test-set evaluation controls will remain in the research notebooks, not the public app.
+
+## Important limitations
+
+GraphMind is an educational and research prototype. Predictions are computational estimates based on benchmark datasets and are not substitutes for experimental measurements, clinical judgement, or drug-development validation. No performance claims should be made until the notebooks have been run and their outputs reviewed.
